@@ -51,6 +51,16 @@ Used as the **filename** (without `.json`) of files in `regions/`.
 
 Use as `"creature": "<name>"` in an entry.
 
+> **Not spawnable.** These are gone from the game or can't be beaten outside their quest. The mod skips them with a warning:
+>
+> - Invincible: `Banshee`, `Menshee`, `Critter_NurturingSprite`, `BrutusEnd_Outro_Creatures`
+> - Heal at 0 HP: `GreatTusk` (also invisible), `BigSpider_Leuchtwald_Spot_01`
+> - Hits don't register: `Golem_ChallengeCave`, `Golem_Library`
+> - Revive until a quest is done: `Draugr_Mage_RedTower_Stage_03_Letter`, `Draugr_Spear_RedTower_Stage_03`,
+>   `Draugr_Sword_Shield_RedTower_Stage_03`, `Draugr_Spear_BrutusCave`, `Draugr_Spear_BrutusCave_StartAlive`,
+>   `Draugr_Sword_Shield_BrutusCave`, `Draugr_Sword_Shield_BrutusCave_StartAlive`
+> - No longer in the game: `Draugr_Mage_BrutusCave`, `Snapper_ForestDungeonBoss`, `Spitter_ForestDungeonBoss`
+
 ### Beasts & fauna
 `BabyRedFox`, `BabyRedFox_Outside`, `BabySnapper`, `Bear`, `Boar`, `Boar_Intro`,
 `Boar_Luminous`, `Boar_Luminous_ExpeditionML`, `Boar_Luminous_ExpeditionRL`,
@@ -65,14 +75,11 @@ Use as `"creature": "<name>"` in an entry.
 `ShadowRipper_ExpeditionRunFollower_02`, `ShadowRipper_ExpeditionRunLeader`
 
 ### Spiders
-`BigSpider`, `BigSpider_AuwaldDungeon`, `BigSpider_Leuchtwald_Spot_01`,
-`BigSpider_Leuchtwald_Spot_02`
-
-> `BigSpider_Leuchtwald_Spot_01` carries `HealthBhvr_CannotDie` (heals at 0 HP): it can't be killed. Don't use it.
+`BigSpider`, `BigSpider_AuwaldDungeon`, `BigSpider_Leuchtwald_Spot_02`
 
 ### Spitters / Splitters
-`Spitter`, `Spitter_Weak`, `Spitter_ExtraWeak`, `Spitter_ForestDungeonBoss`,
-`Splitter_SpiderBossForest_Actual`, `Snapper_ForestDungeonBoss`,
+`Spitter`, `Spitter_Weak`, `Spitter_ExtraWeak`,
+`Splitter_SpiderBossForest_Actual`,
 `Snapper_SpiderBossForest_Actual`
 
 ### Frogs / bloodquito / worms
@@ -91,17 +98,16 @@ Use as `"creature": "<name>"` in an entry.
 ### Foglet / Stalker / Harpy / misc
 `Foglet`, `Foglet_Weak`, `Foglet_WithoutFog`,
 `Stalker_Blue`, `Stalker_Green`, `Stalker_Red`,
-`Harpy`, `Banshee`, `Menshee`, `Leshen`, `ChaosSpirit`
+`Harpy`, `Leshen`, `ChaosSpirit`
 
 ### Golem / StoneFist
-`Golem`, `Golem_ChallengeCave`, `Golem_Library`,
+`Golem`,
 `StoneFist`, `StoneFist_BigGroupAggro`, `StoneFist_DeepMine`
 
 ### LightBear
 `LightBear`, `LightBear_ExpeditionML`
 
-### GreatTusk + minions
-`GreatTusk`,
+### GreatTusk minions
 `Boar_Luminous_GreatTuskMinion`, `Boar_Luminous_GreatTuskMinion_EndPhase`,
 `Boar_Luminous_GreatTuskMinion_Intimidate`,
 `LightBear_GreatTuskMinion`, `ShadowRipper_GreatTuskMinion`
@@ -111,16 +117,15 @@ Use as `"creature": "<name>"` in an entry.
 `EnemyFlesh_Plant`, `EnemyFlesh_Tank`
 
 ### Draugr
-`Draugr_Axe`, `Draugr_Mage`, `Draugr_Mage_BrutusCave`,
-`Draugr_Mage_RedTower_Stage_03_Letter`,
-`Draugr_Spear`, `Draugr_Spear_BrutusCave`, `Draugr_Spear_BrutusCave_StartAlive`,
-`Draugr_Spear_RedTower_Letter`, `Draugr_Spear_RedTower_Stage_03`,
+`Draugr_Axe`, `Draugr_Mage`,
+`Draugr_Spear`, `Draugr_Spear_RedTower_Letter`,
 `Draugr_Sword_Library_Letter`, `Draugr_Sword_Shield`,
-`Draugr_Sword_Shield_BrutusCave`, `Draugr_Sword_Shield_BrutusCave_StartAlive`,
-`Draugr_Sword_Shield_DraugrDungeonIntro`, `Draugr_Sword_Shield_RedTower_Stage_03`
+`Draugr_Sword_Shield_DraugrDungeonIntro`
 
 ### Bosses / story creatures
-`Brutus`, `BrutusEnd_BigSpider`, `BrutusEnd_Outro_Creatures`
+`Brutus`, `BrutusEnd_BigSpider`
+
+> `Brutus` sets a quest variable when it dies. Better leave it out of a pool.
 
 ### Critters (mostly cosmetic — passive or run-away AI)
 `Critter_Cat_Aggressive_01`, `Critter_Cat_Aggressive_02`,
@@ -131,7 +136,6 @@ Use as `"creature": "<name>"` in an entry.
 `Critter_Dog_Type2_01`, `Critter_Dog_Type2_02`,
 `Critter_Dog_Type3_01`, `Critter_Dog_Type3_02`,
 `Critter_BlackGrouse_Female`, `Critter_BlackGrouse_Male`,
-`Critter_NurturingSprite`,
 `Critter_Sheep_NonDialog`, `Critter_Sheep_01`, `Critter_Sheep_02`,
 `Critter_Sheep_03`, `Critter_Sheep_04`, `Critter_Sheep_Generic_01`,
 `Critter_Rat`, `Critter_Snake_Adder`
