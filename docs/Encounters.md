@@ -88,10 +88,8 @@ Triggered when the player enters the region. Each pool has a **Skip Chance** so 
 
 | Creature          | Level range | Weight | Group size |
 |-------------------|-------------|--------|------------|
-| Foglet            | 8 – 30      | 2.0    | 2 → 6      |
-| Foglet (Weak)     | 1 – 15      | 1.5    | 2 → 5      |
-| Banshee           | 18 – 40     | 0.8    | 1 → 2      |
-| Menshee           | 22 – 40     | 0.5    | 1 → 2      |
+| Foglet            | 8 – 35      | 2.0    | 2 → 6      |
+| Foglet (Weak)     | 1 – 19      | 1.5    | 2 → 5      |
 | Water Ambusher    | 22 – 40     | 0.5    | 1 → 2      |
 | Water Devil       | 20 – 35     | 1.0    | 1 → 2      |
 | Water Devil (Red) | 20 – 35     | 0.5    | 1 → 2      |
@@ -133,7 +131,6 @@ Triggered when the player enters the region. Each pool has a **Skip Chance** so 
 | Creature      | Level range | Weight | Group size |
 |---------------|-------------|--------|------------|
 | Boar          | 5 – 18      | 1.5    | 1 → 3      |
-| Great Tusk    | 28 – 40     | 0.3    | 1 → 3      |
 | Shadow Ripper | 28 – 40     | 0.3    | 1 → 4      |
 | Bear          | 10 – 40     | 0.3    | 1 → 4      |
 
