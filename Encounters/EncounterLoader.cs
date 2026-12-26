@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
 using System.Reflection;
 using System.Text.Json;
 using Drova_Modding_API.Access;
@@ -27,6 +24,32 @@ namespace RandomEvents.Encounters
         private const string RootFolderName = "RandomEvents";
         private const string RegionsFolderName = "regions";
         private const string GlobalFolderName = "global";
+
+        /// <summary>
+        /// Creatures that are gone from the game, or that the player can't beat outside their quest.
+        /// Keep in step with Definitions/SPAWNABLES.md.
+        /// </summary>
+        private static readonly HashSet<string> UnspawnableCreatures =
+        [
+            "Banshee",
+            "BigSpider_Leuchtwald_Spot_01",
+            "BrutusEnd_Outro_Creatures",
+            "Critter_NurturingSprite",
+            "Draugr_Mage_BrutusCave",
+            "Draugr_Mage_RedTower_Stage_03_Letter",
+            "Draugr_Spear_BrutusCave",
+            "Draugr_Spear_BrutusCave_StartAlive",
+            "Draugr_Spear_RedTower_Stage_03",
+            "Draugr_Sword_Shield_BrutusCave",
+            "Draugr_Sword_Shield_BrutusCave_StartAlive",
+            "Draugr_Sword_Shield_RedTower_Stage_03",
+            "Golem_ChallengeCave",
+            "Golem_Library",
+            "GreatTusk",
+            "Menshee",
+            "Snapper_ForestDungeonBoss",
+            "Spitter_ForestDungeonBoss"
+        ];
 
         private static readonly JsonSerializerOptions JsonOptions = new()
         {
@@ -116,6 +139,12 @@ namespace RandomEvents.Encounters
                         BanditEntry banditEntry = ResolveBanditEntry(e, path);
                         if (banditEntry != null)
                             pool.Add(banditEntry);
+                        continue;
+                    }
+
+                    if (UnspawnableCreatures.Contains(e.Creature))
+                    {
+                        MelonLogger.Warning($"[RandomEvents] '{path}': '{e.Creature}' can't be used in encounters, see SPAWNABLES.md — skipping.");
                         continue;
                     }
 

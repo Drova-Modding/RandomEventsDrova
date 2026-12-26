@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.3 - Unbeatable Creatures Fix
+- Heath (Heide) events no longer spawn the Great Tusk. Outside its quest this boss is invisible and can never die.
+- Deathmoor events no longer spawn the Banshee and the Menshee, which are invincible. Foglets fill the gap: they now appear up to level 35, the weak ones up to level 19.
+- Encounter files can no longer spawn creatures that can't be beaten outside their quest or are no longer in the game. The mod skips such an entry and names it in the log, so your own files are safe too. `SPAWNABLES.md` lists them.
+
 ## 1.4.2 - Loading Fix
 - Regional events load their creatures one at a time without blocking the game. A spawn during a load could freeze it.
 
