@@ -8,6 +8,10 @@
     { "creature": "Boar_Luminous",                "minLevel": 15, "maxLevel": 40, "weight": 1.5, "baseCount": 1, "countGrowth": 2 },
     { "creature": "LightBear",                    "minLevel": 22, "maxLevel": 40, "weight": 0.7, "baseCount": 1, "countGrowth": 1 },
     { "creature": "Snapper",                      "minLevel": 1,  "maxLevel": 30, "weight": 1.0, "baseCount": 1, "countGrowth": 2 },
-    { "creature": "MortarShroom",                 "minLevel": 1,  "maxLevel": 30, "weight": 1.0, "baseCount": 1, "countGrowth": 2 }
+    { "creature": "MortarShroom",                 "minLevel": 1,  "maxLevel": 30, "weight": 1.0, "baseCount": 1, "countGrowth": 2 },
+    { "creature": "Snapper", "minLevel": 22, "maxLevel": 40, "weight": 1.0, "baseCount": 1, "countGrowth": 2,
+      "boost": { "health": ["50%", "100%"], "damage": ["10%", "25%"], "armour": [5, 10], "experience": "100%" } },
+    { "creature": "MortarShroom", "minLevel": 22, "maxLevel": 40, "weight": 0.8, "baseCount": 1, "countGrowth": 1,
+      "boost": { "health": ["40%", "80%"], "damage": ["20%", "30%"], "armour": [5, 10], "experience": "40%" } }
   ]
 }

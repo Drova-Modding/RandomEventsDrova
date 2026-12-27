@@ -10,6 +10,12 @@
     { "creature": "EliteRipper",          "minLevel": 30, "maxLevel": 40, "weight": 0.5, "baseCount": 1, "countGrowth": 1 },
     { "creature": "WaterRat_Young",       "minLevel": 1,  "maxLevel": 10, "weight": 0.5, "baseCount": 1, "countGrowth": 1 },
     { "creature": "Bloodquito_Auwald",    "minLevel": 1,  "maxLevel": 10, "weight": 0.5, "baseCount": 1, "countGrowth": 1 },
-    { "creature": "WaterRat",             "minLevel": 1,  "maxLevel": 10, "weight": 0.5, "baseCount": 1, "countGrowth": 1 }
+    { "creature": "WaterRat",             "minLevel": 1,  "maxLevel": 10, "weight": 0.5, "baseCount": 1, "countGrowth": 1 },
+    { "creature": "WaterRat", "minLevel": 11, "maxLevel": 24, "weight": 0.6, "baseCount": 1, "countGrowth": 2,
+      "boost": { "health": [150, 250], "damage": [8, 12], "armour": [5, 10], "experience": 10 } },
+    { "creature": "WaterRat_Young", "minLevel": 11, "maxLevel": 24, "weight": 0.6, "baseCount": 2, "countGrowth": 2,
+      "boost": { "health": [80, 150], "damage": [2, 6], "armour": [5, 10], "experience": 10 } },
+    { "creature": "Bloodquito_Auwald", "minLevel": 11, "maxLevel": 24, "weight": 0.6, "baseCount": 1, "countGrowth": 2,
+      "boost": { "health": [100, 200], "damage": [6, 10], "armour": [5, 10], "experience": 10 } }
   ]
 }

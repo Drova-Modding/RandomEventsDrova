@@ -10,6 +10,12 @@
     { "banditType": "Axe",              "banditDifficulty": "Normal", "minLevel": 8,  "maxLevel": 28, "weight": 1.2, "baseCount": 1, "countGrowth": 2 },
     { "banditType": "SpearSlingshot",   "banditDifficulty": "Normal", "minLevel": 14, "maxLevel": 35, "weight": 1.0, "baseCount": 1, "countGrowth": 2 },
     { "banditType": "SpearNet",         "banditDifficulty": "Normal", "minLevel": 10, "maxLevel": 30, "weight": 1.0, "baseCount": 1, "countGrowth": 2 },
-    { "banditType": "SwordKnives",      "banditDifficulty": "Normal", "minLevel": 12, "maxLevel": 32, "weight": 0.8, "baseCount": 1, "countGrowth": 2 }
+    { "banditType": "SwordKnives",      "banditDifficulty": "Normal", "minLevel": 12, "maxLevel": 32, "weight": 0.8, "baseCount": 1, "countGrowth": 2 },
+    { "banditType": "Dagger", "banditDifficulty": "Easy", "minLevel": 16, "maxLevel": 28, "weight": 1.0, "baseCount": 1, "countGrowth": 2,
+      "boost": { "health": [400, 600], "damage": ["5%", "15%"], "armour": [20, 30], "experience": "50%" } },
+    { "banditType": "Axe", "banditDifficulty": "Normal", "minLevel": 22, "maxLevel": 40, "weight": 1.0, "baseCount": 1, "countGrowth": 2,
+      "boost": { "health": ["60%", "100%"], "damage": ["25%", "50%"], "armour": [10, 20], "experience": "40%" } },
+    { "banditType": "SpearNet", "banditDifficulty": "Normal", "minLevel": 24, "maxLevel": 40, "weight": 0.8, "baseCount": 1, "countGrowth": 2,
+      "boost": { "health": ["60%", "100%"], "damage": ["25%", "50%"], "armour": [10, 20], "experience": "40%" } }
   ]
 }

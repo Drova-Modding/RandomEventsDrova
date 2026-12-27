@@ -35,7 +35,7 @@ namespace RandomEvents.Encounters
     /// Unlike <see cref="CreatureEntry"/> this does not need an addressable asset —
     /// the NPC is constructed at runtime with randomized cosmetics and difficulty-scaled gear.
     /// </summary>
-    public class BanditEntry
+    public class BanditEntry : EncounterEntry
     {
         /// <summary>
         /// How far a spawned group notices and chases the player. Covers the 260 to 420 units it spawns from the player.
@@ -48,49 +48,19 @@ namespace RandomEvents.Encounters
         /// <summary>Equipment quality tier (Easy / Normal / Hard).</summary>
         public BanditDifficulty Difficulty { get; }
 
-        /// <summary>Minimum player level at which this entry may appear.</summary>
-        public int MinLevel { get; }
-
-        /// <summary>Maximum player level at which this entry may appear (inclusive).</summary>
-        public int MaxLevel { get; }
-
-        /// <summary>Selection weight. Higher = more likely. Default 1.</summary>
-        public float Weight { get; }
-
-        /// <summary>Base group size at the entry's MinLevel.</summary>
-        public int BaseCount { get; }
-
-        /// <summary>Extra count added once player reaches MaxLevel (linearly interpolated).</summary>
-        public int CountGrowth { get; }
-
         public BanditEntry(
             BanditType type,
             BanditDifficulty difficulty,
             int minLevel = 1,
-            int maxLevel = 40,
+            int maxLevel = TopLevel,
             float weight = 1f,
             int baseCount = 1,
-            int countGrowth = 0)
+            int countGrowth = 0,
+            EnemyBoost? boost = null)
+            : base(minLevel, maxLevel, weight, baseCount, countGrowth, boost)
         {
             Type = type;
             Difficulty = difficulty;
-            MinLevel = minLevel;
-            MaxLevel = maxLevel;
-            Weight = weight;
-            BaseCount = baseCount;
-            CountGrowth = countGrowth;
-        }
-
-        /// <inheritdoc cref="CreatureEntry.MatchesLevel"/>
-        public bool MatchesLevel(int level) => level >= MinLevel && level <= MaxLevel;
-
-        /// <inheritdoc cref="CreatureEntry.ScaledCount"/>
-        public int ScaledCount(int level)
-        {
-            if (CountGrowth <= 0 || MaxLevel == MinLevel) return BaseCount;
-            int clamped = level < MinLevel ? MinLevel : (level > MaxLevel ? MaxLevel : level);
-            float t = (clamped - MinLevel) / (float)(MaxLevel - MinLevel);
-            return BaseCount + (int)Math.Round(CountGrowth * t);
         }
 
         /// <summary>

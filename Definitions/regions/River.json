@@ -9,6 +9,18 @@
     { "creature": "WaterDevil_Red",  "minLevel": 25, "maxLevel": 40, "weight": 0.5, "baseCount": 1, "countGrowth": 1 },
     { "creature": "WaterRat",        "minLevel": 1,  "maxLevel": 12, "weight": 1.5, "baseCount": 2, "countGrowth": 2 },
     { "creature": "Frog_Melee",      "minLevel": 10, "maxLevel": 20, "weight": 1.5, "baseCount": 2, "countGrowth": 2 },
-    { "creature": "Frog_Ranged",     "minLevel": 10, "maxLevel": 20, "weight": 1.5, "baseCount": 2, "countGrowth": 2 }
+    { "creature": "Frog_Ranged",     "minLevel": 10, "maxLevel": 20, "weight": 1.5, "baseCount": 2, "countGrowth": 2 },
+    { "creature": "WaterRat", "minLevel": 13, "maxLevel": 22, "weight": 1.0, "baseCount": 2, "countGrowth": 2,
+      "boost": { "health": [150, 250], "damage": [8, 12], "armour": [5, 10], "experience": 10 } },
+    { "creature": "WaterRat", "minLevel": 23, "maxLevel": 40, "weight": 1.0, "baseCount": 2, "countGrowth": 2,
+      "boost": { "health": [400, 600], "damage": [35, 45], "armour": [15, 25], "experience": 40 } },
+    { "creature": "Frog_Melee", "minLevel": 18, "maxLevel": 24, "weight": 1.0, "baseCount": 1, "countGrowth": 2,
+      "boost": { "health": ["80%", "120%"], "damage": ["20%", "40%"], "armour": [12, 18], "experience": "50%" } },
+    { "creature": "Frog_Melee", "minLevel": 25, "maxLevel": 40, "weight": 1.0, "baseCount": 1, "countGrowth": 2,
+      "boost": { "health": ["200%", "250%"], "damage": ["40%", "60%"], "armour": [25, 35], "experience": "100%" } },
+    { "creature": "Frog_Ranged", "minLevel": 18, "maxLevel": 24, "weight": 1.0, "baseCount": 1, "countGrowth": 2,
+      "boost": { "health": ["80%", "120%"], "damage": [8, 12], "armour": [10, 15], "experience": "50%" } },
+    { "creature": "Frog_Ranged", "minLevel": 25, "maxLevel": 40, "weight": 1.0, "baseCount": 1, "countGrowth": 2,
+      "boost": { "health": ["200%", "250%"], "damage": [15, 20], "armour": [20, 30], "experience": "100%" } }
   ]
 }
