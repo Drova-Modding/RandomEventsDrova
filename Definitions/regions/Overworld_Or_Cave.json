@@ -6,6 +6,14 @@
   "entries": [
     { "creature": "Boar",    "minLevel": 6, "maxLevel": 20, "weight": 2.0, "baseCount": 1, "countGrowth": 2 },
     { "creature": "Snapper", "minLevel": 1, "maxLevel": 30, "weight": 1.0, "baseCount": 1, "countGrowth": 2 },
-    { "creature": "Spitter", "minLevel": 8, "maxLevel": 30, "weight": 1.0, "baseCount": 1, "countGrowth": 2 }
+    { "creature": "Spitter", "minLevel": 8, "maxLevel": 30, "weight": 1.0, "baseCount": 1, "countGrowth": 2 },
+    { "creature": "Boar", "minLevel": 18, "maxLevel": 24, "weight": 1.5, "baseCount": 1, "countGrowth": 1,
+      "boost": { "health": ["60%", "100%"], "damage": ["20%", "40%"], "armour": [12, 18], "experience": "50%" } },
+    { "creature": "Boar", "minLevel": 25, "maxLevel": 40, "weight": 1.5, "baseCount": 1, "countGrowth": 2,
+      "boost": { "health": ["150%", "220%"], "damage": ["80%", "120%"], "armour": [25, 35], "experience": "100%" } },
+    { "creature": "Snapper", "minLevel": 22, "maxLevel": 40, "weight": 1.0, "baseCount": 1, "countGrowth": 2,
+      "boost": { "health": ["50%", "100%"], "damage": ["10%", "25%"], "armour": [5, 10], "experience": "100%" } },
+    { "creature": "Spitter", "minLevel": 22, "maxLevel": 40, "weight": 1.0, "baseCount": 1, "countGrowth": 2,
+      "boost": { "health": ["60%", "120%"], "damage": ["10%", "25%"], "armour": [5, 10], "experience": "100%" } }
   ]
 }

@@ -6,6 +6,10 @@
   "entries": [
     { "creature": "Boar",          "minLevel": 5,  "maxLevel": 18, "weight": 1.5, "baseCount": 1, "countGrowth": 2 },
     { "creature": "ShadowRipper",  "minLevel": 28, "maxLevel": 40, "weight": 0.3, "baseCount": 1, "countGrowth": 3 },
-    { "creature": "Bear",          "minLevel": 10, "maxLevel": 40, "weight": 0.3, "baseCount": 1, "countGrowth": 3 }
+    { "creature": "Bear",          "minLevel": 10, "maxLevel": 40, "weight": 0.3, "baseCount": 1, "countGrowth": 3 },
+    { "creature": "Boar", "minLevel": 19, "maxLevel": 24, "weight": 1.0, "baseCount": 1, "countGrowth": 1,
+      "boost": { "health": ["60%", "100%"], "damage": ["20%", "40%"], "armour": [12, 18], "experience": "50%" } },
+    { "creature": "Boar", "minLevel": 25, "maxLevel": 40, "weight": 1.0, "baseCount": 1, "countGrowth": 2,
+      "boost": { "health": ["150%", "220%"], "damage": ["80%", "120%"], "armour": [25, 35], "experience": "100%" } }
   ]
 }

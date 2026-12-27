@@ -2,7 +2,7 @@ using Drova_Modding_API.Access;
 using Drova_Modding_API.Systems.Coop;
 using Drova_Modding_API.Systems.Spawning;
 using Drova_Modding_API.Systems.WorldEvents;
-using Il2CppDrova.Utilities.LazyLoading;
+using Il2CppDrova;
 using MelonLoader;
 using RandomEvents.Encounters;
 using RandomEvents.Util;
@@ -22,7 +22,12 @@ namespace RandomEvents.Events
         private readonly string _poolName;
         private Vector2? _anchor;
         private readonly ActorWorldLocator _banditLocator = new();
-        private readonly SpawnTracker _banditTracker = new();
+
+        /// <summary>The boosts for the creatures of one asset still to spawn, null for one without.</summary>
+        private readonly Dictionary<AssetReferenceGameObject, Queue<ActorBuff?>> _pendingBuffs = new();
+
+        /// <summary>So the next event can start without waiting for the timer.</summary>
+        protected override bool EndsWhenBeaten => true;
 
         /// <summary>
         /// Builds the event for the global pool with this name.
@@ -33,8 +38,8 @@ namespace RandomEvents.Events
             : base(new Dictionary<AssetReferenceGameObject, int>(), selfEndInSecond)
         {
             _poolName = poolName;
-            WorldLocator.SetMinMaxRange(new Vector2(260f, 420f));
-            _banditLocator.SetMinMaxRange(new Vector2(260f, 420f));
+            WorldLocator.SetMinMaxRange(EncounterPlacement.Distance);
+            _banditLocator.SetMinMaxRange(EncounterPlacement.Distance);
         }
 
         /// <summary>
@@ -84,8 +89,18 @@ namespace RandomEvents.Events
 
             // Asset-backed entries feed the base EncounterEvent mechanism.
             EncountersToSpawn.Clear();
-            foreach (var kv in fresh) EncountersToSpawn[kv.Key] = kv.Value;
+            _pendingBuffs.Clear();
+            foreach ((CreatureEntry entry, int count) in fresh)
+            {
+                if (!_pendingBuffs.TryGetValue(entry.Asset, out Queue<ActorBuff?>? buffs))
+                {
+                    _pendingBuffs[entry.Asset] = buffs = new Queue<ActorBuff?>();
+                }
+                for (int i = 0; i < count; i++) buffs.Enqueue(entry.Boost?.Roll());
+                EncountersToSpawn[entry.Asset] = buffs.Count;
+            }
             _anchor = null;
+            Tracker.DespawnAll();
 
             // BanditCreator bandits are spawned manually before handing off to the base class,
             // so they land at a valid world position regardless of EncountersToSpawn.
@@ -99,51 +114,20 @@ namespace RandomEvents.Events
             base.StartEvent();
         }
 
-        public override void EndEvent()
-        {
-            _banditTracker.DespawnAll();
-            base.EndEvent();
-        }
-
         private void SpawnBanditCreatorEntries(List<(BanditEntry Entry, int Count)> banditEntries)
         {
-            // Find an anchor position relative to the player using the dedicated locator.
-            if (!Drova_Modding_API.Access.PlayerAccess.TryGetPlayer(out var player)) return;
-            Vector2 playerPos = new(player.transform.position.x, player.transform.position.y);
+            if (!PlayerAccess.TryGetPlayer(out Actor? player)) return;
 
-            Vector2? anchor = null;
-            for (int attempt = 0; attempt < 8 && anchor == null; attempt++)
-            {
-                var pick = _banditLocator.GetRandomFreePosition(playerPos);
-                if (pick.HasValue && pick.Value != Vector2.zero) anchor = pick.Value;
-            }
-
+            Vector2? anchor = EncounterPlacement.FindAnchor(_banditLocator, player.transform.position);
             if (anchor == null)
             {
                 MelonLogger.Warning($"[RandomEvents] Pool '{_poolName}': could not find a valid spawn position for BanditCreator bandits.");
                 return;
             }
-
-            List<LazyActor> group = [];
-            bool first = true;
-            foreach (var (entry, count) in banditEntries)
-            {
-                for (int i = 0; i < count; i++)
-                {
-                    Vector2 spot = first ? anchor.Value : ClusterAround(anchor.Value);
-                    first = false;
-                    var lazyActor = entry.Spawn("Bandit", spot);
-                    _banditTracker.Add(lazyActor);
-                    group.Add(lazyActor);
-                    #if DEBUG
-                    MelonLogger.Msg($"[Queued lazy BanditCreator bandit '{lazyActor.GUID}' at {spot}.");
-                    #endif
-                }
-            }
-
-            // A bandit waits at its spawn point, so it has to notice the player from there.
-            EnemyAccess.MakeAggressiveGroup(group, BanditEntry.AggroRange);
+            EncounterPlacement.SpawnBandits(banditEntries, anchor.Value, Tracker);
         }
+
+        protected override ActorBuff? NextBuff(AssetReferenceGameObject assetReference) => _pendingBuffs[assetReference].Dequeue();
 
         override protected void OnEncounterSpawned(GameObject spawnedObject, AssetReferenceGameObject assetReference, Vector2 position)
         {
@@ -160,17 +144,10 @@ namespace RandomEvents.Events
             }
             else
             {
-                var finalPos = ClusterAround(_anchor.Value);
+                var finalPos = EncounterPlacement.Around(_anchor.Value);
                 var t = spawnedObject.transform;
                 t.position = new Vector3(finalPos.x, finalPos.y, t.position.z);
             }
-        }
-
-        private static Vector2 ClusterAround(Vector2 anchor)
-        {
-            float angle = UnityEngine.Random.value * Mathf.PI * 2f;
-            float dist = UnityEngine.Random.Range(5f, 30f);
-            return anchor + new Vector2(Mathf.Cos(angle) * dist, Mathf.Sin(angle) * dist);
         }
     }
 }

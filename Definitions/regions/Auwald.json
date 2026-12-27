@@ -7,6 +7,10 @@
     { "creature": "Bloodquito_Auwald",     "minLevel": 6,  "maxLevel": 30, "weight": 2.0, "baseCount": 2, "countGrowth": 4 },
     { "creature": "BigSpider",             "minLevel": 10, "maxLevel": 35, "weight": 1.5, "baseCount": 1, "countGrowth": 2 },
     { "creature": "Sprigga_Young_Normal",  "minLevel": 8,  "maxLevel": 25, "weight": 1.0, "baseCount": 2, "countGrowth": 2 },
-    { "creature": "Sprigga",               "minLevel": 20, "maxLevel": 40, "weight": 0.5, "baseCount": 1, "countGrowth": 1 }
+    { "creature": "Sprigga",               "minLevel": 20, "maxLevel": 40, "weight": 0.5, "baseCount": 1, "countGrowth": 1 },
+    { "creature": "Bloodquito_Auwald", "minLevel": 20, "maxLevel": 40, "weight": 1.5, "baseCount": 2, "countGrowth": 2,
+      "boost": { "health": [250, 400], "damage": [35, 45], "armour": [10, 15], "experience": 30 } },
+    { "creature": "Sprigga_Young_Normal", "minLevel": 20, "maxLevel": 40, "weight": 1.0, "baseCount": 2, "countGrowth": 1,
+      "boost": { "health": [300, 450], "damage": [18, 26], "armour": [15, 25], "experience": 30 } }
   ]
 }

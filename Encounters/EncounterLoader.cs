@@ -133,6 +133,11 @@ namespace RandomEvents.Encounters
                 if (dto.Entries == null) return pool;
                 foreach (EntryDto e in dto.Entries)
                 {
+                    if (e.Boost?.MoveSpeed is { IsPercent: false } || e.Boost?.AttackSpeed is { IsPercent: false })
+                    {
+                        MelonLogger.Warning($"[RandomEvents] '{path}': moveSpeed and attackSpeed need a percentage like \"20%\" — ignoring the flat number of '{e.Creature ?? e.Bandit ?? e.BanditType}'.");
+                    }
+
                     // BanditCreator entry — new path
                     if (!string.IsNullOrEmpty(e.BanditType))
                     {
@@ -157,10 +162,11 @@ namespace RandomEvents.Encounters
                     }
                     pool.Add(asset,
                         minLevel: e.MinLevel ?? 1,
-                        maxLevel: e.MaxLevel ?? 40,
+                        maxLevel: e.MaxLevel ?? EncounterEntry.TopLevel,
                         weight: e.Weight ?? 1f,
                         baseCount: e.BaseCount ?? 1,
-                        countGrowth: e.CountGrowth ?? 0);
+                        countGrowth: e.CountGrowth ?? 0,
+                        boost: e.Boost);
                 }
                 return pool;
             }
@@ -191,10 +197,11 @@ namespace RandomEvents.Encounters
                 banditType,
                 difficulty,
                 minLevel: e.MinLevel ?? 1,
-                maxLevel: e.MaxLevel ?? 40,
+                maxLevel: e.MaxLevel ?? EncounterEntry.TopLevel,
                 weight: e.Weight ?? 1f,
                 baseCount: e.BaseCount ?? 1,
-                countGrowth: e.CountGrowth ?? 0);
+                countGrowth: e.CountGrowth ?? 0,
+                boost: e.Boost);
         }
 
         private static AssetReferenceGameObject Resolve(EntryDto e)
@@ -242,6 +249,7 @@ namespace RandomEvents.Encounters
             public float? Weight { get; set; }
             public int? BaseCount { get; set; }
             public int? CountGrowth { get; set; }
+            public EnemyBoost? Boost { get; set; }
         }
     }
 }

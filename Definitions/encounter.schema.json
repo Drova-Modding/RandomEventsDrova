@@ -57,13 +57,43 @@
           "description": "Equipment quality tier for BanditCreator entries. Omit to default to Normal.",
           "$ref": "#/$defs/banditDifficulty"
         },
-        "minLevel":    { "type": "integer", "minimum": 1, "maximum": 40, "default": 1 },
-        "maxLevel":    { "type": "integer", "minimum": 1, "maximum": 40, "default": 40 },
+        "minLevel":    { "type": "integer", "minimum": 1, "default": 1 },
+        "maxLevel":    { "type": "integer", "minimum": 1, "default": 40 },
         "weight":      { "type": "number",  "exclusiveMinimum": 0,        "default": 1.0 },
         "baseCount":   { "type": "integer", "minimum": 1,                  "default": 1 },
-        "countGrowth": { "type": "integer", "minimum": 0,                  "default": 0 }
+        "countGrowth": { "type": "integer", "minimum": 0,                  "default": 0 },
+        "boost": {
+          "description": "Raises the stats of the spawned enemies. Every enemy rolls its own values. See STATS.md for the default values.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "health":          { "description": "Maximum health.",                    "$ref": "#/$defs/statBoost" },
+            "damage":          { "description": "Damage of every hit.",               "$ref": "#/$defs/statBoost" },
+            "armour":          { "description": "Protection from physical damage.",   "$ref": "#/$defs/statBoost" },
+            "magicResistance": { "description": "Protection from magical damage.",    "$ref": "#/$defs/statBoost" },
+            "experience":      { "description": "Experience for the kill.",           "$ref": "#/$defs/statBoost" },
+            "moveSpeed":       { "description": "Movement speed, percentages only.",  "$ref": "#/$defs/percentBoost" },
+            "attackSpeed":     { "description": "Attack speed, percentages only.",    "$ref": "#/$defs/percentBoost" }
+          }
+        }
       }
     },
+    "statBoost": {
+      "description": "Flat points (5), a percentage (\"50%\"), or two of the same kind for a random value between them ([5, 10], [\"10%\", \"40%\"]).",
+      "oneOf": [
+        { "type": "integer" },
+        { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 },
+        { "$ref": "#/$defs/percentBoost" }
+      ]
+    },
+    "percentBoost": {
+      "description": "A percentage (\"50%\"), or two for a random value between them ([\"10%\", \"40%\"]).",
+      "oneOf": [
+        { "$ref": "#/$defs/percent" },
+        { "type": "array", "items": { "$ref": "#/$defs/percent" }, "minItems": 2, "maxItems": 2 }
+      ]
+    },
+    "percent": { "type": "string", "pattern": "^\\s*[+-]?\\d+(\\.\\d+)?\\s*%\\s*$" },
     "creatureName": {
       "type": "string",
       "enum": [

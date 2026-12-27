@@ -8,11 +8,6 @@ namespace RandomEvents.Util
     public static class PlayerLevelHelper
     {
         /// <summary>
-        /// Level which is known the highest in the Drova Commmunity
-        /// </summary>
-        public const int MaxKnownPlayerLevel = 40;
-
-        /// <summary>
         /// Returns the player's level, or <c>false</c> when it is not readable yet.
         /// Callers should wait then instead of building an encounter for level 1.
         /// </summary>

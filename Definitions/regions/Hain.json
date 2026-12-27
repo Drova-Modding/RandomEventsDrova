@@ -5,6 +5,10 @@
   "maxTypesAtHigh": 3,
   "entries": [
     { "creature": "Stalker_Red",   "minLevel": 18, "maxLevel": 40, "weight": 1.0, "baseCount": 1, "countGrowth": 2 },
-    { "creature": "HungryRipper",  "minLevel": 8,  "maxLevel": 30, "weight": 1.0, "baseCount": 1, "countGrowth": 2 }
+    { "creature": "HungryRipper",  "minLevel": 8,  "maxLevel": 30, "weight": 1.0, "baseCount": 1, "countGrowth": 2 },
+    { "creature": "Stalker_Red", "minLevel": 24, "maxLevel": 40, "weight": 0.8, "baseCount": 1, "countGrowth": 1,
+      "boost": { "health": ["100%", "150%"], "damage": ["70%", "110%"], "armour": [10, 20], "experience": "100%" } },
+    { "creature": "HungryRipper", "minLevel": 20, "maxLevel": 40, "weight": 1.0, "baseCount": 1, "countGrowth": 2,
+      "boost": { "health": ["400%", "600%"], "damage": ["150%", "200%"], "armour": [10, 20], "experience": "100%" } }
   ]
 }
