@@ -6,7 +6,7 @@ Built on top of the [Drova Modding API](https://github.com/Drova-Modding/Drova-M
 
 > **Players:** see [docs/Encounters.md](docs/Encounters.md) for the full list of creatures, regions, level ranges and group sizes.
 >
-> **Modders / tinkerers:** every pool is a JSON file in `<game>/Mods/RandomEvents/` — see [Definitions/README.md](Definitions/README.md) and [Definitions/SPAWNABLES.md](Definitions/SPAWNABLES.md).
+> **Modders / tinkerers:** every pool is a JSON file in `<game>/Mods/RandomEvents/` — see [Definitions/README.md](Definitions/README.md), [Definitions/SPAWNABLES.md](Definitions/SPAWNABLES.md) and [Definitions/STATS.md](Definitions/STATS.md).
 
 ## What it does
 
@@ -45,6 +45,7 @@ All encounter content is data-driven JSON. After installing the mod, edit the fi
   global/<AnyPoolName>.json    # rolled by the world-event timer
   encounter.schema.json        # validation schema
   SPAWNABLES.md                # full list of creatures / bandits / regions
+  STATS.md                     # default values and the damage formula
   README.md                    # authoring guide
 ```
 
@@ -74,6 +75,7 @@ Key references:
 |--------------------------------------------------------|------------------------------------------------------------------------|
 | How the JSON works, file layout, schema fields         | [Definitions/README.md](Definitions/README.md)                         |
 | Every valid `creature` / `banditType` / region name    | [Definitions/SPAWNABLES.md](Definitions/SPAWNABLES.md)                 |
+| Default health, armour and damage, damage formula      | [Definitions/STATS.md](Definitions/STATS.md)                           |
 | JSON Schema (autocomplete + validation in your editor) | [Definitions/encounter.schema.json](Definitions/encounter.schema.json) |
 
 The mod ships with the contents of [`Definitions/`](Definitions/README.md) as the source-of-truth content; on build, those files are copied to `<game>/Mods/RandomEvents/`. Reload the game after editing.
@@ -121,7 +123,7 @@ Requirements:
 
 - .NET 6 SDK
 - Drova – Forsaken Kin with MelonLoader installed
-- [Drova Modding API](https://github.com/Drova-Modding/Drova-Modding-API) 0.9.0 or newer installed
+- [Drova Modding API](https://github.com/Drova-Modding/Drova-Modding-API) 0.11.0 or newer installed
 
 ## License
 

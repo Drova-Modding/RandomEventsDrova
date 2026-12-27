@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.5.0 - Stronger Enemies
+- An event ends as soon as all its enemies are dead, instead of when its time runs out. The next global event no longer has to wait for it, and a beaten regional ambush only follows the regional cooldown of the mod options, not the extra ten minutes. The bodies stay for four minutes, so there is time to loot.
+- New `boost` block for creatures and bandits in the encounter files: `health`, `damage`, `armour`, `magicResistance`, `experience`, `moveSpeed` and `attackSpeed`, as points (`20`), as a percentage (`"50%"`) or as a random value between two limits (`["10%", "40%"]`).
+- Easier enemies stay a threat: stronger versions of Boars, Rippers, Snappers, Frogs, Bloodquitos, Water Rats, bandits and more now appear at higher levels. They also give more experience. Schlund no longer runs out of enemies at levels 11 to 19.
+- Ambushes in the Mine at levels 5 to 11 and in the Ruins from level 20 work. Only bandits are listed there, and a region without a matching creature never spawned anything. The same goes for your own files.
+- Events also work above level 40.
+- Killed bandits no longer come back to life when you walk away from their bodies and return.
+- Bandits still alive when an event runs out of time disappear like the creatures do. They used to drop dead.
+- Coming back to a region right after leaving it no longer leaves the creatures of its ambush there for good.
+- Bandits have 1.5 times their health in the Insane modes. Until now they were as weak as in Classic.
+- New guide `STATS.md` with the default values of every creature and bandit, in the normal and the Insane modes, and how the game calculates damage.
+
 ## 1.4.3 - Unbeatable Creatures Fix
 - Heath (Heide) events no longer spawn the Great Tusk. Outside its quest this boss is invisible and can never die.
 - Deathmoor events no longer spawn the Banshee and the Menshee, which are invincible. Foglets fill the gap: they now appear up to level 35, the weak ones up to level 19.
